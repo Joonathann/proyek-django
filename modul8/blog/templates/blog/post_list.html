@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog Saya</title>
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+</head>
+<body>
+    <h1><a href="{% url 'post_list' %}">Blog Saya</a></h1>
+    <a href="{% url 'post_new' %}">+ Tambah Post</a>
+
+    {% for post in posts %}
+        <article>
+            <p>{{ post.published_date }}</p>
+            <h2><a href="{% url 'post_detail' pk=post.pk %}">{{ post.title }}</a></h2>
+            <p>{{ post.text|linebreaksbr }}</p>
+        </article>
+    {% empty %}
+        <p>Belum ada post.</p>
+    {% endfor %}
+</body>
+</html>
