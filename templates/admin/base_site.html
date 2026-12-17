@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{{ title }} | Blog Saya{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">✨ Blog Saya</a></div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  html:root, html[data-theme="light"], html[data-theme="dark"] {
+    --primary: #6d28d9;
+    --header-bg: #4c1d95;
+    --header-color: #fde68a;
+    --header-link-color: #ffffff;
+    --breadcrumbs-bg: #6d28d9;
+    --link-fg: #7c3aed;
+    --link-hover-color: #db2777;
+  }
+
+  #header {
+    background: linear-gradient(90deg, #4c1d95, #2563eb);
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .dashboard #content { width: auto; max-width: 760px; }
+
+  .dashboard .module {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(76, 29, 149, 0.18);
+    margin-bottom: 24px;
+  }
+
+  .dashboard .module table { width: 100%; }
+
+  .dashboard .module caption {
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    color: #fff;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .dashboard .module th,
+  .dashboard .module td {
+    padding: 14px 18px;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+
+  .dashboard .module tr:hover { background: rgba(124, 58, 237, 0.10); }
+</style>
+{% endblock %}
